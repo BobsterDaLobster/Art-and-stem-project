@@ -1,87 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<style>
-
-
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GMT Ball | Geiman Mini Training Ball</title>
+<title>GMT Ball | Geiman Training</title>
+
 <style>
 :root {
   --black: #111;
-  --red: #e3262e;
-  --gray: #f4f3f0;
+  --red: #df252d;
+  --gray: #f3f2ef;
+  --muted: #777;
 }
+
 * { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   color: var(--black);
 }
-a { color: inherit; text-decoration: none; }
-button { cursor: pointer; font: inherit; }
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
 .announcement {
   background: #111;
   color: white;
   text-align: center;
-  padding: 11px;
-  font-size: 11px;
+  padding: 12px;
+  font-size: 10px;
   font-weight: bold;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 }
 
 header {
-  height: 75px;
+  height: 76px;
+  padding: 0 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 6%;
-  border-bottom: 1px solid #ddd;
+  background: white;
   position: sticky;
   top: 0;
-  background: white;
   z-index: 10;
+  border-bottom: 1px solid #ddd;
 }
 
 .logo {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 950;
-  letter-spacing: -2px;
+  letter-spacing: -3px;
 }
+
 .logo span { color: var(--red); }
 
 nav {
   display: flex;
   gap: 30px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
+
 nav a:hover { color: var(--red); }
 
-.header-right {
-  font-size: 11px;
+.shop-link {
+  font-size: 10px;
   font-weight: bold;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 600px;
-  background: var(--gray);
+  min-height: 570px;
 }
 
 .hero-copy {
-  padding: 90px 12%;
+  background: var(--gray);
+  padding: 80px 12%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -90,38 +93,37 @@ nav a:hover { color: var(--red); }
 
 .eyebrow {
   color: var(--red);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
   letter-spacing: 3px;
-  margin-bottom: 20px;
 }
 
 h1 {
   font-size: clamp(55px, 7vw, 95px);
-  line-height: .88;
-  letter-spacing: -6px;
-  margin: 0 0 25px;
-  font-weight: 950;
+  line-height: .87;
+  letter-spacing: -7px;
   text-transform: uppercase;
+  margin: 25px 0;
+  font-weight: 950;
 }
 
 .hero-copy p {
-  color: #555;
-  line-height: 1.7;
-  max-width: 420px;
+  max-width: 410px;
+  color: #666;
+  line-height: 1.8;
+  font-size: 15px;
   margin-bottom: 30px;
 }
 
 .btn {
+  display: inline-block;
+  padding: 17px 26px;
   background: #111;
   color: white;
-  padding: 17px 27px;
-  border: 1px solid #111;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
   letter-spacing: 2px;
-  text-transform: uppercase;
-  display: inline-block;
+  border: 1px solid #111;
   transition: .2s;
 }
 
@@ -130,94 +132,102 @@ h1 {
   border-color: var(--red);
 }
 
-.hero-art {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, white, #d8d6d0);
+.hero-design {
+  background: #151515;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
   position: relative;
-  min-height: 450px;
+  overflow: hidden;
 }
 
-/* GMT basketball illustration */
-.ball {
-  width: min(75%, 420px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  position: relative;
-  background: radial-gradient(
-    circle at 30% 25%,
-    #888,
-    #333 35%,
-    #080808 75%
-  );
-  box-shadow: 25px 35px 45px #0005,
-              inset -15px -18px 25px #000;
-  transform: rotate(-20deg);
-}
-
-.ball:before,
-.ball:after {
+.hero-design::before {
   content: "";
   position: absolute;
-  border: 5px solid #aaa;
+  width: 450px;
+  height: 450px;
+  border: 1px solid #ffffff25;
   border-radius: 50%;
-  inset: 5% 34%;
-  transform: rotate(35deg);
-}
-
-.ball:after {
-  inset: 34% 5%;
-  transform: rotate(-35deg);
-}
-
-.ball-mark {
-  position: absolute;
-  z-index: 2;
-  top: 43%;
+  top: 50%;
   left: 50%;
-  transform: translate(-50%,-50%) rotate(-20deg);
-  color: white;
-  text-align: center;
-  font-weight: 950;
+  transform: translate(-50%,-50%);
 }
 
-.ball-mark strong {
-  display: block;
-  font-size: 48px;
-  letter-spacing: -3px;
-}
-
-.ball-mark small {
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-.art-label {
+.hero-design::after {
+  content: "";
   position: absolute;
-  bottom: 8%;
-  right: 8%;
-  font-size: 10px;
+  width: 330px;
+  height: 330px;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.design-top,
+.design-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  color: #aaa;
+  font-size: 9px;
   font-weight: bold;
   letter-spacing: 2px;
+}
+
+.gmt-display {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.gmt-display strong {
+  font-size: clamp(100px, 15vw, 190px);
+  letter-spacing: -15px;
+  font-weight: 950;
+  line-height: .8;
+}
+
+.red-line {
+  width: 75%;
+  height: 5px;
+  background: var(--red);
+  margin: 25px auto;
+}
+
+.gmt-display p {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #ccc;
+  font-weight: bold;
+}
+
+.design-bottom strong {
+  color: white;
+  font-size: 23px;
 }
 
 .ticker {
   background: var(--red);
   color: white;
-  padding: 17px;
   text-align: center;
-  font-size: 11px;
+  padding: 17px;
+  font-size: 10px;
   font-weight: bold;
   letter-spacing: 3px;
 }
 
-.section {
-  padding: 90px 7%;
+section {
+  padding: 85px 7%;
 }
 
 .kicker {
   color: var(--red);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
   letter-spacing: 3px;
 }
@@ -227,14 +237,14 @@ h2 {
   line-height: .95;
   letter-spacing: -4px;
   text-transform: uppercase;
-  margin: 15px 0 25px;
+  margin: 15px 0;
 }
 
-.section-description {
-  color: #777;
+.description {
+  color: var(--muted);
   font-size: 14px;
-  line-height: 1.7;
-  max-width: 400px;
+  line-height: 1.8;
+  max-width: 420px;
 }
 
 .product-grid {
@@ -242,43 +252,71 @@ h2 {
   grid-template-columns: 1fr 1fr;
   gap: 7%;
   align-items: center;
-  margin-top: 40px;
+  margin-top: 45px;
 }
 
-.product-visual {
-  background: #eeede9;
-  min-height: 430px;
-  display: grid;
-  place-items: center;
+.product-panel {
+  background: var(--gray);
+  min-height: 390px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
 }
 
-.product-visual .ball {
-  width: min(70%, 330px);
+.panel-label {
+  display: flex;
+  justify-content: space-between;
+  color: #777;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.panel-heading {
+  font-size: clamp(48px, 7vw, 80px);
+  font-weight: 950;
+  letter-spacing: -7px;
+  line-height: .85;
+  text-transform: uppercase;
+}
+
+.panel-heading span {
+  color: var(--red);
+}
+
+.panel-bottom {
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #777;
 }
 
 .product-info h3 {
   font-size: 48px;
   line-height: .95;
-  letter-spacing: -3px;
+  letter-spacing: -4px;
   text-transform: uppercase;
 }
 
 .product-info p {
-  color: #777;
-  line-height: 1.7;
+  color: #666;
+  line-height: 1.8;
   font-size: 14px;
 }
 
 .tag {
+  display: inline-block;
   border: 1px solid #ddd;
   padding: 9px 12px;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: bold;
   letter-spacing: 2px;
 }
 
 .price {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: bold;
   margin: 25px 0;
 }
@@ -295,24 +333,24 @@ h2 {
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   background: #444;
-  margin-top: 45px;
+  margin-top: 40px;
 }
 
 .feature {
   background: #111;
-  padding: 35px;
-  min-height: 200px;
+  padding: 30px;
+  min-height: 190px;
 }
 
 .feature-number {
   color: #ff555b;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
   letter-spacing: 2px;
 }
 
 .feature h3 {
-  font-size: 21px;
+  font-size: 20px;
   text-transform: uppercase;
   margin-top: 30px;
 }
@@ -320,12 +358,17 @@ h2 {
 .feature p {
   color: #aaa;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 8%;
 }
 
 .specs {
-  max-width: 650px;
-  margin: 40px auto 0;
+  border-top: 1px solid #ddd;
 }
 
 .spec-row {
@@ -333,7 +376,7 @@ h2 {
   justify-content: space-between;
   padding: 18px 0;
   border-bottom: 1px solid #ddd;
-  font-size: 12px;
+  font-size: 11px;
   gap: 20px;
 }
 
@@ -344,13 +387,14 @@ h2 {
   text-transform: uppercase;
 }
 
+.spec-row strong { text-align: right; }
+
 .cta {
   background: var(--red);
   color: white;
-  padding: 75px 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 25px;
 }
 
@@ -360,17 +404,24 @@ h2 {
   background: white;
   color: black;
   border-color: white;
+  white-space: nowrap;
+}
+
+.cta .btn:hover {
+  background: black;
+  color: white;
 }
 
 footer {
   background: #111;
   color: white;
-  padding: 45px 7%;
+  padding: 45px 7% 25px;
 }
 
 .footer-logo {
-  font-size: 35px;
+  font-size: 38px;
   font-weight: 950;
+  letter-spacing: -3px;
 }
 
 .footer-logo span { color: var(--red); }
@@ -378,25 +429,49 @@ footer {
 footer p {
   color: #999;
   font-size: 12px;
+  line-height: 1.7;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px;
+  margin: 25px 0;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
 .copyright {
   border-top: 1px solid #333;
   padding-top: 20px;
-  margin-top: 40px;
   color: #777;
-  font-size: 10px;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
-@media(max-width: 760px) {
+@media(max-width:760px) {
+  header { padding: 0 5%; }
   nav { display: none; }
+
   .hero { grid-template-columns: 1fr; }
+
   .hero-copy { padding: 65px 8%; }
-  .hero-art { min-height: 350px; }
-  .product-grid { grid-template-columns: 1fr; }
+  .hero-design { min-height: 360px; }
+
+  section { padding: 65px 7%; }
+
+  .product-grid,
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-panel { min-height: 300px; }
+
   .feature-grid { grid-template-columns: 1fr; }
+
   .cta { display: block; }
   .cta .btn { margin-top: 25px; }
+
   .product-info h3 { font-size: 38px; }
 }
 </style>
@@ -405,7 +480,7 @@ footer p {
 <body>
 
 <div class="announcement">
-  BUILT FOR REPS. MADE FOR THE WORK.
+BUILT FOR REPS. MADE FOR THE WORK.
 </div>
 
 <header>
@@ -417,83 +492,99 @@ footer p {
     <a href="#details">DETAILS</a>
   </nav>
 
-  <div class="header-right">
-    <a href="#product">SHOP GMT →</a>
-  </div>
+  <a href="#product" class="shop-link">EXPLORE GMT →</a>
 </header>
 
 <main>
 
-<section class="hero">
+<section class="hero" style="padding:0">
   <div class="hero-copy">
     <div class="eyebrow">GEIMAN MINI TRAINING BALL</div>
 
     <h1>SMALL BALL.<br>BIG WORK.</h1>
 
     <p>
-      Meet the GMT Ball — a mini basketball built
-      around the details that make a difference.
-      Get more touches, sharpen your control,
-      and make every rep count.
+      Meet the GMT Ball — a mini basketball concept
+      built around focused practice, better control,
+      and making every rep count.
     </p>
 
     <a href="#product" class="btn">
-      DISCOVER THE GMT BALL →
+      DISCOVER GMT →
     </a>
   </div>
 
-  <div class="hero-art">
-    <div class="ball">
-      <div class="ball-mark">
-        <strong>GMT</strong>
-        <small>GEIMAN TRAINING</small>
-      </div>
+  <div class="hero-design">
+
+    <div class="design-top">
+      <span>GEIMAN TRAINING</span>
+      <span>PRODUCT 001</span>
     </div>
 
-    <div class="art-label">
-      GMT / 001 — TRAINING SERIES
+    <div class="gmt-display">
+      <strong>GMT</strong>
+      <div class="red-line"></div>
+      <p>GEIMAN MINI TRAINING BALL</p>
     </div>
+
+    <div class="design-bottom">
+      <span>TRAINING SERIES<br>DESIGNED FOR THE WORK</span>
+      <strong>001 / 026</strong>
+    </div>
+
   </div>
 </section>
 
 <div class="ticker">
-  TRAIN WITH PURPOSE &nbsp; • &nbsp;
-  CONTROL THE DETAILS &nbsp; • &nbsp;
-  MAKE EVERY REP COUNT
+TRAIN WITH PURPOSE &nbsp; • &nbsp;
+CONTROL THE DETAILS &nbsp; • &nbsp;
+MAKE EVERY REP COUNT
 </div>
 
-<section class="section" id="product">
+<section id="product">
 
   <div class="kicker">THE FEATURED PRODUCT</div>
 
   <h2>MEET YOUR NEW<br>TRAINING PARTNER.</h2>
 
-  <p class="section-description">
-    A focused training tool for ball-handling sessions,
+  <p class="description">
+    A focused training concept for ball-handling sessions,
     quick-touch drills, and skill work. Take it to the gym,
     driveway, or wherever you get your reps in.
   </p>
 
   <div class="product-grid">
 
-    <div class="product-visual">
-      <div class="ball">
-        <div class="ball-mark">
-          <strong>GMT</strong>
-          <small>GEIMAN TRAINING</small>
-        </div>
+    <div class="product-panel">
+
+      <div class="panel-label">
+        <span>GMT / 001</span>
+        <span>GEIMAN TRAINING</span>
       </div>
+
+      <div class="panel-heading">
+        BUILT<br>FOR THE<br><span>WORK.</span>
+      </div>
+
+      <div class="panel-bottom">
+        FOCUS / CONTROL / REPETITION
+      </div>
+
     </div>
 
     <div class="product-info">
 
-      <span class="tag">GMT / 001 · TRAINING SERIES</span>
+      <span class="tag">
+        GMT / 001 · TRAINING SERIES
+      </span>
 
       <h3>GEIMAN MINI<br>TRAINING BALL</h3>
 
       <p>
         The GMT Ball is designed as a compact training
-        basketball for focused skill sessions.
+        basketball for focused skill sessions. Its purpose
+        is simple: make practice intentional and help
+        players put attention into every touch.
       </p>
 
       <div class="price">COMING SOON</div>
@@ -503,10 +594,11 @@ footer p {
       </a>
 
     </div>
+
   </div>
 </section>
 
-<section class="section features" id="features">
+<section class="features" id="features">
 
   <div class="kicker">THE GMT MINDSET</div>
 
@@ -544,57 +636,66 @@ footer p {
   </div>
 </section>
 
-<section class="section" id="details">
+<section id="details">
 
-  <div class="kicker">PRODUCT DETAILS</div>
+  <div class="details-grid">
 
-  <h2>MADE FOR THE REPS.</h2>
+    <div>
+      <div class="kicker">PRODUCT DETAILS</div>
 
-  <p class="section-description">
-    Everything you need to know about the GMT Ball.
-  </p>
+      <h2>MADE FOR<br>THE REPS.</h2>
 
-  <div class="specs">
-
-    <div class="spec-row">
-      <span>Product</span>
-      <strong>GMT Ball / 001</strong>
+      <p class="description">
+        Clear product information helps players know
+        exactly what they are getting. Final specifications
+        will be added once confirmed.
+      </p>
     </div>
 
-    <div class="spec-row">
-      <span>Brand</span>
-      <strong>Geiman Training</strong>
-    </div>
+    <div class="specs">
 
-    <div class="spec-row">
-      <span>Ball Size</span>
-      <strong>To Be Confirmed</strong>
-    </div>
+      <div class="spec-row">
+        <span>Product</span>
+        <strong>GMT Ball / 001</strong>
+      </div>
 
-    <div class="spec-row">
-      <span>Construction</span>
-      <strong>To Be Confirmed</strong>
-    </div>
+      <div class="spec-row">
+        <span>Brand</span>
+        <strong>Geiman Training</strong>
+      </div>
 
-    <div class="spec-row">
-      <span>Colorway</span>
-      <strong>GMT Black / White</strong>
-    </div>
+      <div class="spec-row">
+        <span>Ball Size</span>
+        <strong>To Be Confirmed</strong>
+      </div>
 
-    <div class="spec-row">
-      <span>Availability</span>
-      <strong>Coming Soon</strong>
-    </div>
+      <div class="spec-row">
+        <span>Construction</span>
+        <strong>To Be Confirmed</strong>
+      </div>
 
+      <div class="spec-row">
+        <span>Colorway</span>
+        <strong>GMT Black / White</strong>
+      </div>
+
+      <div class="spec-row">
+        <span>Availability</span>
+        <strong>Coming Soon</strong>
+      </div>
+
+    </div>
   </div>
 </section>
 
 <section class="cta">
+
   <h2>GET YOUR REPS IN.<br>MAKE THEM COUNT.</h2>
 
   <a href="#product" class="btn">
-    EXPLORE GMT BALL →
+    EXPLORE GMT →
   </a>
+
 </section>
 
 </main>
@@ -610,9 +711,14 @@ footer p {
     BUILT AROUND THE WORK THAT HAPPENS BEFORE THE GAME.
   </p>
 
+  <div class="footer-links">
+    <a href="#product">THE BALL</a>
+    <a href="#features">WHY GMT</a>
+    <a href="#details">PRODUCT DETAILS</a>
+  </div>
+
   <div class="copyright">
-    © 2026 GEIMAN TRAINING · GMT BALL.
-    ALL RIGHTS RESERVED.
+    © 2026 GEIMAN TRAINING · GMT BALL. ALL RIGHTS RESERVED.
   </div>
 
 </footer>
